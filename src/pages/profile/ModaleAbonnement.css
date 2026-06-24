@@ -1,0 +1,106 @@
+.modal-abonnement-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    animation: fadeIn 0.3s ease-in-out;
+  }
+  
+  .modal-abonnement-content {
+    background-color: white;
+    padding: 24px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    animation: slideUp 0.3s ease-in-out;
+  }
+  
+  .modal-abonnement-title {
+    margin: 0 0 20px;
+    font-size: 24px;
+    color: #212529;
+    font-weight: 600;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .modal-abonnement-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  
+  .modal-abonnement-footer {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    padding-top: 16px;
+    border-top: 1px solid #eee;
+  }
+  
+  .modal-abonnement-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+  
+  .modal-abonnement-cancel {
+    background-color: #e9ecef;
+    color: #495057;
+  }
+  
+  .modal-abonnement-cancel:hover {
+    background-color: #dee2e6;
+  }
+  
+  .modal-abonnement-save {
+    background-color: #4dabf7;
+    color: white;
+  }
+  
+  .modal-abonnement-save:hover {
+    background-color: #339af0;
+  }
+  
+  .modal-abonnement-save:disabled {
+    background-color: #a3d0f8;
+    cursor: not-allowed;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  
+  @media (max-width: 600px) {
+    .modal-abonnement-content {
+      width: 90%;
+      padding: 16px;
+    }
+    .modal-abonnement-title {
+      font-size: 20px;
+    }
+    .modal-abonnement-btn {
+      padding: 8px 16px;
+      font-size: 14px;
+    }
+  }

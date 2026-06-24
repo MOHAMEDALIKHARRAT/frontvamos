@@ -1,0 +1,606 @@
+/* ========================================
+   SuiviSeancesModal - Full Page Modal
+   ======================================== */
+
+/* Overlay */
+.suivi-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: suivi-overlay-in 0.3s ease;
+}
+
+@keyframes suivi-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Container */
+.suivi-modal-container {
+  background: #FFFFFF;
+  width: 100%;
+  max-width: 680px;
+  max-height: 92vh;
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(0, 0, 0, 0.05);
+  animation: suivi-modal-in 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes suivi-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Header */
+.suivi-modal-header {
+  position: relative;
+  background: linear-gradient(135deg, #171717 0%, #2d2d2d 100%);
+  padding: 28px 32px 24px;
+  flex-shrink: 0;
+}
+
+.suivi-modal-header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+  z-index: 1;
+}
+
+.suivi-modal-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.suivi-modal-header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #D9D932;
+  background: rgba(217, 217, 50, 0.1);
+  padding: 4px 12px;
+  border-radius: 20px;
+  width: fit-content;
+}
+
+.suivi-modal-icon {
+  font-size: 0.85rem;
+}
+
+.suivi-modal-title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #FFFFFF;
+  margin: 0;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.suivi-modal-subtitle {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 600;
+  margin: 0;
+}
+
+.suivi-modal-close-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.suivi-modal-close-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  transform: rotate(90deg);
+}
+
+.suivi-modal-header-accent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #D9D932 0%, #A5A528 100%);
+}
+
+/* Body */
+.suivi-modal-body {
+  padding: 28px 32px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.suivi-modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.suivi-modal-body::-webkit-scrollbar-track {
+  background: #F3F4F6;
+  border-radius: 10px;
+}
+
+.suivi-modal-body::-webkit-scrollbar-thumb {
+  background: #D1D5DB;
+  border-radius: 10px;
+}
+
+.suivi-modal-body::-webkit-scrollbar-thumb:hover {
+  background: #9CA3AF;
+}
+
+/* Period Card */
+.suivi-modal-period-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  padding: 18px 24px;
+  position: relative;
+}
+
+.suivi-modal-period-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.suivi-modal-period-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.suivi-modal-period-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #9CA3AF;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.suivi-modal-period-value {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.suivi-modal-period-divider {
+  width: 1px;
+  height: 40px;
+  background: #E5E7EB;
+  flex-shrink: 0;
+}
+
+.suivi-modal-status-badge {
+  position: absolute;
+  top: -8px;
+  right: 16px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 14px;
+  border-radius: 20px;
+}
+
+.suivi-modal-status-badge.active {
+  background: #D1FAE5;
+  color: #10B981;
+}
+
+.suivi-modal-status-badge.expired {
+  background: #FEE2E2;
+  color: #EF4444;
+}
+
+/* Stats Grid */
+.suivi-modal-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.suivi-modal-stat-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 20px;
+  padding: 22px 16px;
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+
+.suivi-modal-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+
+.suivi-modal-stat-card.stat-total::before {
+  background: linear-gradient(90deg, #D9D932, #A5A528);
+}
+
+.suivi-modal-stat-card.stat-consumed::before {
+  background: linear-gradient(90deg, #3B82F6, #2563EB);
+}
+
+.suivi-modal-stat-card.stat-remaining::before {
+  background: linear-gradient(90deg, #10B981, #059669);
+}
+
+.suivi-modal-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.suivi-modal-stat-icon {
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+}
+
+.suivi-modal-stat-value {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #171717;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.suivi-modal-stat-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #9CA3AF;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Progress Section */
+.suivi-modal-progress-section {
+  background: #F9FAFB;
+  border-radius: 16px;
+  padding: 20px 24px;
+  border: 1px solid #E5E7EB;
+}
+
+.suivi-modal-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.suivi-modal-progress-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #374151;
+}
+
+.suivi-modal-progress-percent {
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: #D9D932;
+}
+
+.suivi-modal-progress-bar-bg {
+  height: 10px;
+  background: #E5E7EB;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.suivi-modal-progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #D9D932 0%, #A5A528 100%);
+  border-radius: 10px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.suivi-modal-progress-bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.3) 50%, transparent 100%);
+  animation: suivi-shimmer 2s ease-in-out infinite;
+}
+
+@keyframes suivi-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.suivi-modal-progress-hint {
+  font-size: 0.78rem;
+  color: #6B7280;
+  margin: 10px 0 0;
+  font-weight: 500;
+}
+
+/* Sessions Section */
+.suivi-modal-sessions-section,
+.suivi-modal-presences-section {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.suivi-modal-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.suivi-modal-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #171717;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.suivi-modal-section-icon {
+  font-size: 1rem;
+}
+
+.suivi-modal-session-count {
+  background: #F3F4F6;
+  color: #4B5563;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.suivi-modal-sessions-list {
+  padding: 8px 24px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.suivi-modal-sessions-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.suivi-modal-sessions-list::-webkit-scrollbar-thumb {
+  background: #D1D5DB;
+  border-radius: 10px;
+}
+
+.suivi-modal-session-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #F3F4F6;
+  transition: background 0.2s;
+}
+
+.suivi-modal-session-item:last-child {
+  border-bottom: none;
+}
+
+.suivi-modal-session-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #D9D932;
+  flex-shrink: 0;
+}
+
+.suivi-modal-session-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.suivi-modal-session-day {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #171717;
+}
+
+.suivi-modal-session-time {
+  font-size: 0.75rem;
+  color: #6B7280;
+  font-weight: 500;
+}
+
+.suivi-modal-session-terrain {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #171717;
+  background: #FFFFFF;
+  border: 1.5px solid #E5E7EB;
+  padding: 4px 12px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+}
+
+/* Presences */
+.suivi-modal-presences-list {
+  padding: 8px 24px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.suivi-modal-presences-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.suivi-modal-presences-list::-webkit-scrollbar-thumb {
+  background: #D1D5DB;
+  border-radius: 10px;
+}
+
+.suivi-modal-presence-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.suivi-modal-presence-item:last-child {
+  border-bottom: none;
+}
+
+.suivi-modal-presence-status {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.suivi-modal-presence-status.present {
+  background: #D1FAE5;
+  color: #10B981;
+}
+
+.suivi-modal-presence-status.absent {
+  background: #FEE2E2;
+  color: #EF4444;
+}
+
+.suivi-modal-presence-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.suivi-modal-presence-date {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #374151;
+  text-transform: capitalize;
+}
+
+.suivi-modal-presence-remark {
+  font-size: 0.75rem;
+  color: #9CA3AF;
+  font-style: italic;
+}
+
+/* Empty State */
+.suivi-modal-empty {
+  text-align: center;
+  padding: 32px 20px;
+}
+
+.suivi-modal-empty span {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.suivi-modal-empty p {
+  font-size: 0.85rem;
+  color: #9CA3AF;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .suivi-modal-overlay {
+    padding: 0;
+  }
+
+  .suivi-modal-container {
+    max-width: 100%;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+
+  .suivi-modal-header {
+    padding: 20px 20px 18px;
+  }
+
+  .suivi-modal-body {
+    padding: 20px;
+  }
+
+  .suivi-modal-stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .suivi-modal-stat-card {
+    padding: 16px 10px;
+  }
+
+  .suivi-modal-stat-value {
+    font-size: 1.5rem;
+  }
+
+  .suivi-modal-period-card {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .suivi-modal-period-divider {
+    width: 100%;
+    height: 1px;
+  }
+}

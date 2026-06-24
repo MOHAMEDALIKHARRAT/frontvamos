@@ -1,0 +1,682 @@
+/* Styles pour le calendrier - Version avec scroll horizontal */
+.calendrier {
+    height: 88vh;
+    width: 100%;
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 5px;
+    padding: 0;
+    background-color: #f0f0f0;
+    -webkit-overflow-scrolling: touch; /* Scroll fluide sur iOS */
+}
+
+.calendrier-box {
+    width: 100%;
+    min-width: 800px; /* Largeur minimale pour forcer le scroll sur mobile */
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.calendrier-weekDays {
+    display: flex;
+    min-width: 800px; /* Largeur minimale pour forcer le scroll sur mobile */
+}
+
+.calendrier-jour {
+    background-color: rgb(245, 245, 245);
+    min-width: 200px;
+    width: 200px;
+    height: 100%;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    flex-shrink: 0; /* Empêche la réduction de taille */
+}
+
+.calendrier-titre {
+    height: 40px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 2px solid #d4af37;
+    font-size: 20px;
+    font-weight: 500;
+    color: #ffffff;
+    text-transform: capitalize;
+    background-color: #d4af37; /* Doré */
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.calendrier-titre.past {
+    background-color: #000000; /* Noir */
+    color: #ffffff;
+}
+
+.calendrier-titre.future {
+    background-color: #ffd448ff; /* Doré pour futur */
+    color: #ffffff;
+}
+
+.calendrier-titre.today {
+    background-color: #ffd448ff; /* Doré pour aujourd'hui */
+    color: #ffffff;
+}
+
+.calendrier-terrains {
+    width: 100%;
+    height: 40px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 10px;
+    background-color: #f5f5f5;
+    padding: 5px 0;
+}
+
+.calendrier-terrain {
+    font-size: 18px;
+    font-weight: 500;
+    width: 100%;
+    text-align: center;
+    padding: 5px;
+    min-width: 50px; /* Largeur minimale pour chaque terrain */
+}
+
+.calendrier-creneaux {
+    width: 100%;
+    display: flex;
+    margin: 5px 0;
+    min-height: 50px;
+    flex-direction: column;
+}
+
+.calendrier-creneau {
+    height: 50px;
+    min-width: 50px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff; /* Blanc */
+    border-radius: 5px;
+    margin: 2px 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    padding: 0 5px;
+    box-sizing: border-box;
+    border: 1px solid rgba(0,0,0,0.1);
+    flex-shrink: 0; /* Empêche la réduction de taille */
+}
+
+.calendrier-creneau.heure-cell {
+    background-color: #ffffff;
+    color: #333;
+    cursor: default;
+    justify-content: flex-start;
+    font-weight: 500;
+    padding-left: 10px;
+    font-size: 0.9rem;
+}
+
+.calendrier-creneau.reserved {
+    background-color: #d4af37; /* Doré pour réservations */
+    color: white;
+    border: 1px solid #b8941f;
+}
+
+.calendrier-creneau.groupe {
+    background-color: #bd1c1c; /* Rouge pour groupes */
+    color: white;
+}
+
+.calendrier-creneau.available {
+    background-color: #ffffff; /* Blanc */
+    color: #333;
+    border: 1px dashed #d4af37;
+}
+
+.calendrier-creneau.unavailable {
+    background-color: #e0e0e0;
+    cursor: not-allowed;
+    color: #666;
+}
+
+.calendrier-creneau.current-time {
+    background-color: #000000; /* Noir pour heure actuelle */
+    color: #ffffff;
+    animation: blink 1s infinite;
+}
+
+.calendrier-creneau.current-time-slot {
+    background-color: #ffd448ff; /* Doré pour créneau actuel */
+    color: #000000;
+    border: 2px solid #000000;
+    animation: pulse 1s infinite;
+}
+
+.calendrier-creneau:not(.heure-cell):not(.unavailable):hover {
+    background-color: #f0f0f0;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 5px rgba(212, 175, 55, 0.3);
+}
+
+/* Animations */
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+/* Modals et overlays */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(2px);
+}
+
+.modal-content {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    width: 450px;
+    max-width: 95%;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    animation: modalFadeIn 0.3s ease-out;
+    border-top: 5px solid #d4af37; /* Accent doré */
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    color: #333;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 24px;
+    color: #d4af37; /* Doré pour les titres */
+}
+
+.modal-field {
+    margin-bottom: 20px;
+}
+
+.modal-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #555;
+    font-size: 15px;
+}
+
+.modal-field input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 15px;
+    transition: border 0.3s;
+}
+
+.modal-field input:focus {
+    outline: none;
+    border-color: #d4af37; /* Doré au focus */
+    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    gap: 10px;
+}
+
+.modal-actions button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.modal-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: #cccccc !important;
+    color: #666666 !important;
+}
+
+.modal-actions .close-btn {
+    background-color: #f5f5f5;
+    color: #333;
+    border: 1px solid #ddd;
+}
+
+.modal-actions .close-btn:hover {
+    background-color: #e0e0e0;
+}
+
+.modal-actions .save-btn {
+    background-color: #d4af37; /* Doré */
+    color: #000000;
+    font-weight: bold;
+}
+
+.modal-actions .save-btn:hover {
+    background-color: #b8941f; /* Doré plus foncé */
+}
+
+.modal-actions .cancel-reservation-btn {
+    background-color: #dc3545;
+    color: white;
+    margin-right: auto;
+}
+
+.modal-actions .cancel-reservation-btn:hover {
+    background-color: #c82333;
+}
+
+input[readonly] {
+    background-color: #f9f9f9;
+    cursor: not-allowed;
+    color: #666;
+}
+
+/* Navigation semaine */
+.week-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background-color: #f8f9fa;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid #d4af37; /* Accent doré */
+}
+
+.week-range {
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #333;
+}
+
+.nav-button {
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+    background-color: #d4af37; /* Doré */
+    color: #000000;
+    font-weight: bold;
+}
+
+.nav-button:hover {
+    background-color: #b8941f; /* Doré plus foncé */
+}
+
+.refresh-loading {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #d4af37;
+    color: #000000;
+    padding: 10px 20px;
+    border-radius: 5px;
+    z-index: 1000;
+    animation: fadeIn 0.3s;
+    font-weight: bold;
+    border: 1px solid #b8941f;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.loading, .error {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-size: 1.5rem;
+}
+
+.loading {
+    color: #d4af37;
+}
+
+.error {
+    color: #dc3545;
+}
+
+.client-name {
+    font-size: 0.8rem;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    display: inline-block;
+    padding: 2px;
+    color: #000000;
+}
+
+.calendrier-creneau.reserved {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #d4af37; /* Doré pour réservations */
+    cursor: pointer;
+    color: #000000;
+    font-weight: bold;
+}
+
+.calendrier-creneau.reserved:hover {
+    background-color: #b8941f; /* Doré plus foncé au survol */
+    color: #ffffff;
+}
+
+.calendrier-creneau.groupe {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #bd1c1c; /* Rouge pour groupes */
+    cursor: pointer;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.calendrier-creneau.groupe:hover {
+    background-color: #9a1616;
+}
+
+/* Scrollbar personnalisée */
+.calendrier::-webkit-scrollbar {
+    height: 10px;
+    width: 10px;
+}
+
+.calendrier::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 5px;
+}
+
+.calendrier::-webkit-scrollbar-thumb {
+    background: #d4af37;
+    border-radius: 5px;
+    border: 2px solid #f1f1f1;
+}
+
+.calendrier::-webkit-scrollbar-thumb:hover {
+    background: #b8941f;
+}
+
+/* Indicateur de scroll sur mobile */
+.scroll-indicator {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(212, 175, 55, 0.9);
+    color: #000000;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    z-index: 100;
+    animation: bounce 2s infinite;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    display: none;
+    text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .calendrier {
+        height: 75vh;
+        overflow-x: scroll;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .calendrier-box {
+        min-width: 800px;
+        overflow-x: scroll;
+    }
+    
+    .calendrier-weekDays {
+        min-width: 800px;
+    }
+    
+    .calendrier-jour {
+        min-width: 180px;
+        width: 180px;
+    }
+    
+    .calendrier-titre {
+        font-size: 16px;
+        height: 35px;
+    }
+    
+    .calendrier-terrain {
+        font-size: 14px;
+        min-width: 45px;
+    }
+    
+    .calendrier-creneau {
+        height: 45px;
+        min-width: 45px;
+        font-size: 12px;
+    }
+    
+    .modal-content {
+        width: 90%;
+        padding: 15px;
+    }
+    
+    .modal-content h2 {
+        font-size: 20px;
+    }
+    
+    .modal-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .modal-actions button {
+        width: 100%;
+    }
+    
+    .week-navigation {
+        padding: 10px;
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+        position: relative;
+        top: 0;
+    }
+    
+    .nav-button {
+        width: 100%;
+        margin: 5px 0;
+    }
+    
+    /* Indicateur de scroll visible sur mobile */
+    .scroll-indicator {
+        display: block;
+    }
+    
+    /* Scrollbar plus visible sur mobile */
+    .calendrier::-webkit-scrollbar {
+        height: 12px;
+    }
+    
+    .calendrier::-webkit-scrollbar-thumb {
+        background: #ffd448ff;
+        border: 3px solid #f1f1f1;
+    }
+}
+
+@media (max-width: 480px) {
+    .calendrier {
+        height: 70vh;
+    }
+    
+    .calendrier-jour {
+        min-width: 160px;
+        width: 160px;
+    }
+    
+    .calendrier-titre {
+        font-size: 14px;
+        height: 30px;
+    }
+    
+    .calendrier-terrain {
+        font-size: 12px;
+        padding: 3px;
+        min-width: 40px;
+    }
+    
+    .calendrier-creneau {
+        height: 40px;
+        min-width: 40px;
+        font-size: 11px;
+    }
+    
+    .modal-content {
+        width: 95%;
+        padding: 10px;
+        margin: 10px;
+    }
+    
+    .client-name {
+        font-size: 0.7rem;
+    }
+    
+    .scroll-indicator {
+        font-size: 12px;
+        padding: 8px 16px;
+        bottom: 10px;
+    }
+}
+
+/* Pour les très petits écrans */
+@media (max-width: 360px) {
+    .calendrier-jour {
+        min-width: 140px;
+        width: 140px;
+    }
+    
+    .calendrier-creneau {
+        height: 35px;
+        min-width: 35px;
+        font-size: 10px;
+    }
+    
+    .scroll-indicator {
+        font-size: 10px;
+        padding: 6px 12px;
+    }
+}
+
+/* Animation pour l'indicateur de scroll */
+@keyframes bounce {
+    0%, 100% { 
+        transform: translateX(-50%) translateY(0); 
+    }
+    50% { 
+        transform: translateX(-50%) translateY(-5px); 
+    }
+}
+
+/* Styles pour le conteneur principal du calendrier */
+.calendar-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Pour cacher la scrollbar sur certains navigateurs tout en gardant le scroll */
+.calendrier {
+    scrollbar-width: thin;
+    scrollbar-color: #d4af37 #f1f1f1;
+}
+
+/* Support pour Firefox */
+.calendrier {
+    scrollbar-width: thin;
+    scrollbar-color: #d4af37 #f1f1f1;
+}
+
+/* Support pour les navigateurs qui ne supportent pas les scrollbars stylisées */
+.calendrier::-webkit-scrollbar-track-piece:start {
+    background: transparent;
+}
+
+.calendrier::-webkit-scrollbar-track-piece:end {
+    background: transparent;
+}
+
+/* Améliorations pour le touch sur mobile */
+@media (hover: none) and (pointer: coarse) {
+    .calendrier-creneau {
+        min-height: 50px; /* Plus grand pour le touch */
+    }
+    
+    .calendrier-titre {
+        min-height: 44px; /* Taille minimale pour le touch */
+    }
+    
+    .calendrier-terrain {
+        min-height: 44px; /* Taille minimale pour le touch */
+    }
+}
+
+/* Pour éviter les problèmes de zoom sur mobile */
+@media (max-width: 768px) {
+    .calendrier {
+        touch-action: pan-x pan-y;
+    }
+    
+    .calendrier-jour {
+        -webkit-tap-highlight-color: transparent;
+    }
+}
+
+/* Correction pour Safari iOS */
+@supports (-webkit-touch-callout: none) {
+    .calendrier {
+        height: -webkit-fill-available;
+    }
+}

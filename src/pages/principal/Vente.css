@@ -1,0 +1,370 @@
+/* Vente.css - Version avec charte doré/noir/blanc */
+
+/* Variables avec la charte de couleurs */
+:root {
+  --gold-primary: #d4af37;
+  --gold-light: #f5e6b3;
+  --gold-dark: #b8941f;
+  --black-primary: #000000;
+  --black-secondary: #333333;
+  --black-light: #666666;
+  --white-primary: #ffffff;
+  --white-secondary: #f8f8f8;
+  --error-color: #c62828;
+  --success-color: #2e7d32;
+  --border-radius-sm: 6px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  --shadow-light: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --shadow-gold: 0 4px 12px rgba(212, 175, 55, 0.2);
+  --transition: all 0.2s ease;
+}
+
+/* Carte principale */
+.vente-card {
+  border-radius: var(--border-radius-lg) !important;
+  border: 2px solid var(--gold-light) !important;
+  background-color: var(--white-primary) !important;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition) !important;
+}
+
+.vente-card:hover {
+  box-shadow: var(--shadow-medium) !important;
+  border-color: var(--gold-primary) !important;
+}
+
+/* En-tête de la carte */
+.vente-card-header {
+  padding: 20px 24px 12px 24px !important;
+  background-color: var(--white-primary) !important;
+}
+
+.vente-title-icon {
+  color: var(--gold-primary) !important;
+  font-size: 1.8rem !important;
+}
+
+.vente-title {
+  color: var(--black-primary) !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+  background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-dark) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.vente-subtitle {
+  color: var(--black-light) !important;
+  font-size: 0.85rem !important;
+  margin-top: 4px !important;
+  display: block;
+}
+
+.vente-count-chip {
+  border-color: var(--gold-primary) !important;
+  color: var(--gold-dark) !important;
+  font-weight: 600 !important;
+  background-color: var(--gold-light) !important;
+}
+
+/* Boutons de l'en-tête */
+.vente-manage-btn {
+  color: var(--black-secondary) !important;
+  border: 1px solid var(--gold-light) !important;
+  background-color: var(--white-primary) !important;
+  transition: var(--transition) !important;
+}
+
+.vente-manage-btn:hover {
+  background-color: var(--gold-light) !important;
+  color: var(--gold-primary) !important;
+  border-color: var(--gold-primary) !important;
+}
+
+.vente-manage-btn.active {
+  background-color: var(--gold-primary) !important;
+  color: var(--black-primary) !important;
+  border-color: var(--gold-dark) !important;
+}
+
+.vente-add-btn {
+  color: var(--gold-primary) !important;
+  border: 1px solid var(--gold-primary) !important;
+  background-color: var(--white-primary) !important;
+  transition: var(--transition) !important;
+}
+
+.vente-add-btn:hover {
+  background-color: var(--gold-primary) !important;
+  color: var(--black-primary) !important;
+  transform: scale(1.1);
+}
+
+/* Divider */
+.vente-divider {
+  border-color: var(--gold-light) !important;
+  opacity: 0.5;
+  margin: 0 !important;
+}
+
+/* Contenu de la carte */
+.vente-card-content {
+  padding: 16px 24px !important;
+  flex: 1;
+  overflow: visible;
+}
+
+.vente-loading {
+  color: var(--gold-primary) !important;
+}
+
+.vente-add-first-btn {
+  border-color: var(--gold-primary) !important;
+  color: var(--gold-primary) !important;
+  font-weight: 600 !important;
+  border-width: 2px !important;
+}
+
+.vente-add-first-btn:hover {
+  background-color: var(--gold-light) !important;
+  border-color: var(--gold-dark) !important;
+  color: var(--gold-dark) !important;
+}
+
+/* Liste des ventes */
+.vente-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vente-item {
+  border-radius: var(--border-radius-md) !important;
+  border: 1px solid var(--gold-light) !important;
+  background-color: var(--white-primary) !important;
+  transition: var(--transition) !important;
+}
+
+.vente-item:hover {
+  border-color: var(--gold-primary) !important;
+  background-color: var(--white-secondary) !important;
+}
+
+.vente-list-item {
+  padding: 12px 16px !important;
+}
+
+.vente-item-icon {
+  color: var(--gold-primary) !important;
+}
+
+/* Chips de statut */
+.vente-item .MuiChip-root.MuiChip-colorSuccess {
+  background-color: rgba(46, 125, 50, 0.1) !important;
+  color: var(--success-color) !important;
+  border-color: var(--success-color) !important;
+}
+
+.vente-item .MuiChip-root.MuiChip-colorError {
+  background-color: rgba(198, 40, 40, 0.1) !important;
+  color: var(--error-color) !important;
+  border-color: var(--error-color) !important;
+}
+
+/* Boutons d'action */
+.vente-edit-btn {
+  color: var(--gold-primary) !important;
+  border: 1px solid var(--gold-light) !important;
+  background-color: var(--white-primary) !important;
+}
+
+.vente-edit-btn:hover {
+  background-color: var(--gold-light) !important;
+  border-color: var(--gold-primary) !important;
+}
+
+.vente-delete-btn {
+  color: var(--error-color) !important;
+  border: 1px solid rgba(198, 40, 40, 0.2) !important;
+  background-color: rgba(198, 40, 40, 0.05) !important;
+}
+
+.vente-delete-btn:hover {
+  background-color: rgba(198, 40, 40, 0.1) !important;
+  border-color: var(--error-color) !important;
+}
+
+.vente-view-btn {
+  color: var(--black-light) !important;
+  border: 1px solid var(--gold-light) !important;
+}
+
+.vente-view-btn:hover {
+  color: var(--gold-primary) !important;
+  border-color: var(--gold-primary) !important;
+  background-color: var(--gold-light) !important;
+}
+
+/* Actions de la carte */
+.vente-card-actions {
+  padding: 16px 24px !important;
+  background-color: var(--white-secondary) !important;
+  border-top: 1px solid var(--gold-light);
+}
+
+.vente-view-all-btn {
+  color: var(--gold-primary) !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  border-radius: var(--border-radius-md) !important;
+  padding: 8px !important;
+}
+
+.vente-view-all-btn:hover {
+  background-color: var(--gold-light) !important;
+  color: var(--gold-dark) !important;
+}
+
+/* Dialog de suppression */
+.vente-delete-dialog .MuiDialog-paper {
+  border-radius: var(--border-radius-lg) !important;
+  border: 2px solid var(--error-color) !important;
+  background-color: var(--white-primary) !important;
+}
+
+.vente-delete-title {
+  background-color: var(--error-color) !important;
+  color: white !important;
+  font-weight: 600 !important;
+  border-bottom: 2px solid var(--error-color) !important;
+}
+
+.vente-delete-cancel {
+  color: var(--black-secondary) !important;
+  border: 1px solid var(--black-light) !important;
+}
+
+.vente-delete-confirm {
+  background-color: var(--error-color) !important;
+  color: white !important;
+  border: 1px solid var(--error-color) !important;
+}
+
+.vente-delete-confirm:hover {
+  background-color: #b71c1c !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .vente-card-header {
+    padding: 16px 20px 10px 20px !important;
+  }
+  
+  .vente-card-content {
+    padding: 14px 20px !important;
+  }
+  
+  .vente-list-item {
+    padding: 10px 14px !important;
+  }
+  
+  .vente-card-actions {
+    padding: 14px 20px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .vente-card-header {
+    padding: 14px 16px 8px 16px !important;
+  }
+  
+  .vente-card-content {
+    padding: 12px 16px !important;
+  }
+  
+  .vente-list-item {
+    padding: 8px 12px !important;
+  }
+  
+  .vente-title {
+    font-size: 1.2rem !important;
+  }
+  
+  .vente-title-icon {
+    font-size: 1.5rem !important;
+  }
+}
+
+/* Scrollbar personnalisée */
+.vente-card-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.vente-card-content::-webkit-scrollbar-track {
+  background: var(--gold-light);
+  border-radius: 3px;
+}
+
+.vente-card-content::-webkit-scrollbar-thumb {
+  background: var(--gold-primary);
+  border-radius: 3px;
+}
+
+.vente-card-content::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-dark);
+}
+
+/* Animation pour les nouveaux items */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.vente-item {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Mode sombre support */
+@media (prefers-color-scheme: dark) {
+  .vente-card {
+    background-color: #1a1a1a !important;
+    border-color: var(--gold-dark) !important;
+  }
+  
+  .vente-card-header,
+  .vente-card-content {
+    background-color: #1a1a1a !important;
+  }
+  
+  .vente-title {
+    color: var(--gold-primary) !important;
+  }
+  
+  .vente-subtitle {
+    color: #cccccc !important;
+  }
+  
+  .vente-item {
+    background-color: #2a2a2a !important;
+    border-color: var(--gold-dark) !important;
+  }
+  
+  .vente-item:hover {
+    background-color: #333333 !important;
+  }
+  
+  .vente-card-actions {
+    background-color: #2a2a2a !important;
+  }
+}

@@ -1,0 +1,761 @@
+/* PrincipalContainer.css - Version avec charte doré/noir/blanc */
+
+/* Variables CSS avec charte doré/noir/blanc */
+:root {
+  --gold-primary: #d4af37;
+  /* Doré principal */
+  --gold-light: #f5e6b3;
+  /* Doré clair */
+  --gold-dark: #b8941f;
+  /* Doré foncé */
+  --black-primary: #000000;
+  --black-secondary: #333333;
+  --black-light: #666666;
+  --white-primary: #ffffff;
+  --white-secondary: #f8f8f8;
+  --error-color: #c62828;
+  --success-color: #2e7d32;
+  --warning-color: #d4af37;
+  /* Utilise doré pour warning */
+  --info-color: #d4af37;
+  /* Utilise doré pour info */
+  --text-primary: #333333;
+  /* Noir pour texte principal */
+  --text-secondary: #666666;
+  /* Gris pour texte secondaire */
+  --background-light: #f8f8f8;
+  /* Gris très clair pour fond */
+  --background-white: #ffffff;
+  --shadow-light: 0 2px 10px rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 4px 20px rgba(0, 0, 0, 0.15);
+  --shadow-heavy: 0 8px 30px rgba(0, 0, 0, 0.2);
+  --shadow-gold: 0 4px 15px rgba(212, 175, 55, 0.3);
+  --border-radius-sm: 8px;
+  --border-radius-md: 12px;
+  --border-radius-lg: 16px;
+  --border-radius-xl: 20px;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-xxl: 48px;
+}
+
+/* Base styles */
+.principal-container {
+  width: 100%;
+  min-height: 100vh;
+  padding: var(--spacing-md);
+  box-sizing: border-box;
+  background-color: var(--background-light);
+}
+
+/* Header */
+.header-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+}
+
+@media (min-width: 768px) {
+  .header-container {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.header-title {
+  font-size: clamp(1.5rem, 4vw, 2.125rem);
+  font-weight: 700;
+  color: var(--black-primary);
+  margin: 0;
+  position: relative;
+  padding-left: 12px;
+}
+
+.header-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 80%;
+  background-color: var(--gold-primary);
+  border-radius: 2px;
+}
+
+.header-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.action-button {
+  white-space: nowrap;
+  border-radius: var(--border-radius-md) !important;
+  font-weight: 600 !important;
+  background-color: var(--gold-primary) !important;
+  /* Doré */
+  color: var(--black-primary) !important;
+  /* Texte noir */
+  padding: 8px 20px !important;
+  box-shadow: var(--shadow-gold) !important;
+  transition: all 0.3s ease !important;
+  border: 2px solid var(--gold-dark) !important;
+}
+
+.action-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4) !important;
+  background-color: var(--gold-dark) !important;
+  /* Doré foncé */
+  color: var(--white-primary) !important;
+  /* Texte blanc au survol */
+}
+
+/* Stats section */
+.stats-section {
+  width: 100%;
+  margin-bottom: var(--spacing-xl);
+}
+
+.section-title {
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  font-weight: 700;
+  color: var(--black-primary);
+  margin-bottom: var(--spacing-lg);
+  padding-left: var(--spacing-xs);
+  border-bottom: 3px solid var(--gold-primary);
+  padding-bottom: var(--spacing-sm);
+  display: inline-block;
+}
+
+/* Loading and error states */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  width: 100%;
+}
+
+.error-message {
+  padding: var(--spacing-lg);
+  background-color: rgba(198, 40, 40, 0.1);
+  color: var(--error-color);
+  border-radius: var(--border-radius-md);
+  text-align: center;
+  margin: var(--spacing-lg);
+  font-size: 1rem;
+  border: 2px solid var(--error-color);
+}
+
+.error-alert {
+  margin-bottom: var(--spacing-md) !important;
+  border-radius: var(--border-radius-md) !important;
+  border: 2px solid var(--error-color) !important;
+  background-color: rgba(198, 40, 40, 0.05) !important;
+}
+
+/* FILTRES - DESIGN AMÉLIORÉ */
+.filters-card {
+  border-radius: var(--border-radius-lg) !important;
+  margin-bottom: var(--spacing-lg) !important;
+  box-shadow: var(--shadow-light) !important;
+  transition: all 0.3s ease !important;
+  background-color: var(--white-primary) !important;
+  /* Blanc */
+  border: 2px solid var(--gold-light) !important;
+  /* Bordure dorée claire */
+}
+
+.filters-card:hover {
+  box-shadow: var(--shadow-medium) !important;
+  border-color: var(--gold-primary) !important;
+}
+
+.filters-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--spacing-sm) 0;
+}
+
+.filters-title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.filter-icon {
+  color: var(--gold-primary) !important;
+  /* Doré */
+  font-size: 1.2rem !important;
+}
+
+.filters-title h6 {
+  font-weight: 700 !important;
+  color: var(--black-primary) !important;
+  /* Noir */
+  margin: 0 !important;
+}
+
+.expand-button {
+  transition: all 0.3s ease !important;
+  background-color: var(--gold-light) !important;
+  /* Doré clair */
+  border-radius: var(--border-radius-sm) !important;
+  color: var(--gold-primary) !important;
+  /* Doré */
+  border: 1px solid var(--gold-primary) !important;
+}
+
+.expand-button:hover {
+  background-color: var(--gold-primary) !important;
+  /* Doré */
+  color: var(--white-primary) !important;
+  /* Blanc */
+  transform: scale(1.05);
+}
+
+.filters-content {
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.filters-content.visible {
+  margin-top: var(--spacing-md);
+  opacity: 1;
+  max-height: 500px;
+}
+
+.filters-content.hidden {
+  max-height: 0;
+  opacity: 0;
+  margin-top: 0;
+}
+
+/* TOGGLE BUTTONS - DESIGN AMÉLIORÉ */
+.toggle-group {
+  flex-wrap: wrap !important;
+  gap: var(--spacing-sm) !important;
+  margin-bottom: var(--spacing-md) !important;
+  background-color: var(--white-secondary) !important;
+  /* Gris très clair */
+  padding: var(--spacing-xs) !important;
+  border-radius: var(--border-radius-md) !important;
+  border: 1px solid var(--gold-light) !important;
+  /* Bordure dorée claire */
+}
+
+.toggle-button {
+  min-width: auto !important;
+  padding: 8px 16px !important;
+  font-size: 0.875rem !important;
+  border-radius: var(--border-radius-sm) !important;
+  transition: all 0.2s ease !important;
+  border: 1px solid var(--gold-light) !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  color: var(--black-secondary) !important;
+  /* Gris */
+  background-color: var(--white-primary) !important;
+  /* Blanc */
+}
+
+.toggle-button:hover {
+  background-color: var(--gold-light) !important;
+  /* Doré clair */
+  transform: translateY(-1px);
+  border-color: var(--gold-primary) !important;
+}
+
+.toggle-button.Mui-selected {
+  background-color: var(--gold-primary) !important;
+  /* Doré */
+  color: var(--black-primary) !important;
+  /* Noir */
+  box-shadow: var(--shadow-gold) !important;
+  border-color: var(--gold-dark) !important;
+  font-weight: 600 !important;
+}
+
+.toggle-button.Mui-selected:hover {
+  background-color: var(--gold-dark) !important;
+  /* Doré foncé */
+  color: var(--white-primary) !important;
+  /* Blanc */
+}
+
+/* FILTERS GRID - DESIGN AMÉLIORÉ */
+.filters-grid {
+  margin-top: var(--spacing-sm) !important;
+}
+
+.form-control {
+  border-radius: var(--border-radius-md) !important;
+}
+
+.form-control .MuiOutlinedInput-root {
+  border-radius: var(--border-radius-md) !important;
+  background-color: var(--white-primary);
+  /* Blanc */
+  border-color: var(--gold-light) !important;
+}
+
+.form-control .MuiInputLabel-root {
+  color: var(--black-secondary);
+  /* Gris */
+}
+
+.form-control .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: var(--gold-primary) !important;
+}
+
+.form-control .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--gold-primary) !important;
+  border-width: 2px;
+}
+
+.date-field .MuiOutlinedInput-root {
+  border-radius: var(--border-radius-md) !important;
+  background-color: var(--white-primary);
+  /* Blanc */
+}
+
+.date-field .MuiInputLabel-root {
+  color: var(--black-secondary);
+  /* Gris */
+}
+
+/* FILTER INFO - DESIGN AMÉLIORÉ */
+.filter-info {
+  margin-top: var(--spacing-md);
+  padding: var(--spacing-md);
+  background-color: var(--gold-light) !important;
+  /* Doré clair */
+  border-radius: var(--border-radius-md);
+  border-left: 4px solid var(--gold-primary) !important;
+  /* Doré */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.filter-info .MuiTypography-body2 {
+  font-weight: 600 !important;
+  color: var(--black-primary) !important;
+  /* Noir */
+  font-size: 0.9rem;
+}
+
+/* STATS GRID */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+@media (max-width: 600px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1200px) {
+  .stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* STAT CARDS - DESIGN DORÉ/NOIR/BLANC */
+.stat-card {
+  border-radius: var(--border-radius-md) !important;
+  position: relative;
+  overflow: hidden;
+  min-height: 140px;
+  transition: all 0.3s ease !important;
+  cursor: pointer;
+  border: 2px solid var(--gold-primary) !important;
+  /* Bordure dorée */
+  background-color: var(--white-primary) !important;
+  /* Fond blanc */
+  box-shadow: var(--shadow-light) !important;
+}
+
+.stat-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-heavy) !important;
+  background-color: var(--gold-light) !important;
+  /* Doré clair au survol */
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.1);
+  /* Doré transparent */
+}
+
+.stat-card::after {
+  content: '';
+  position: absolute;
+  bottom: -30px;
+  left: -30px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.05);
+  /* Doré très transparent */
+}
+
+.stat-content {
+  position: relative;
+  z-index: 2;
+  padding: var(--spacing-md) !important;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.stat-title {
+  font-size: clamp(0.75rem, 2vw, 0.875rem) !important;
+  font-weight: 700 !important;
+  margin-bottom: var(--spacing-xs) !important;
+  color: var(--black-primary) !important;
+  /* Noir */
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.stat-value {
+  font-size: clamp(1.25rem, 3vw, 1.75rem) !important;
+  font-weight: 800 !important;
+  margin-bottom: var(--spacing-xs) !important;
+  line-height: 1.2;
+  color: var(--gold-dark) !important;
+  /* Doré foncé */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.stat-description {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-xs);
+}
+
+.stat-icon {
+  font-size: 1rem !important;
+  color: var(--gold-primary) !important;
+  /* Doré */
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+}
+
+.stat-text {
+  font-size: 0.75rem !important;
+  color: var(--black-secondary) !important;
+  /* Gris */
+  font-weight: 500 !important;
+}
+
+/* MAIN CONTENT - LAYOUT RESPONSIVE */
+.main-content {
+  width: 100%;
+  background-color: var(--background-white);
+  border-radius: var(--border-radius-xl);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-light);
+  margin-top: var(--spacing-md);
+  min-height: 500px;
+  border: 2px solid var(--gold-light) !important;
+  /* Bordure dorée claire */
+}
+
+/* MODULES GRID - EN LIGNE SUR GRAND ÉCRAN, COLONNE SUR PETIT ÉCRAN */
+.modules-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-lg);
+  align-items: start;
+}
+
+/* Desktop - colonnes côte à côte, hauteur auto */
+@media (min-width: 1200px) {
+  .modules-grid {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+  }
+}
+
+/* Tablet - 2 colonnes */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .modules-grid {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: start;
+  }
+}
+
+/* Mobile - 1 colonne (déjà le cas par défaut) */
+@media (max-width: 767px) {
+  .modules-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+}
+
+/* Style pour chaque module individuel */
+.module-card {
+  height: auto;
+  border-radius: var(--border-radius-lg) !important;
+  box-shadow: var(--shadow-light) !important;
+  transition: all 0.3s ease !important;
+  border: 2px solid var(--gold-light) !important;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--white-primary) !important;
+}
+
+.module-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-medium) !important;
+  border-color: var(--gold-primary) !important;
+}
+
+/* EN-TÊTE DES MODULES - NOIR AVEC TEXTE DORÉ */
+.module-header {
+  background-color: var(--black-primary) !important;
+  /* Noir */
+  color: var(--gold-primary) !important;
+  /* Texte doré */
+  padding: var(--spacing-md) !important;
+  border-bottom: 2px solid var(--gold-primary) !important;
+  text-align: center;
+}
+
+.module-header h6 {
+  font-weight: 700 !important;
+  margin: 0 !important;
+  font-size: 1.1rem !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.module-content {
+  padding: var(--spacing-md) !important;
+  flex: 1;
+  overflow: visible;
+  background-color: var(--white-primary);
+}
+
+/* Uniquement si le contenu est vraiment très long (classe ajoutée manuellement si besoin) */
+.module-content.scrollable {
+  overflow-y: auto;
+  max-height: 500px;
+}
+
+/* Snackbar and alerts */
+.snackbar {
+  max-width: 90% !important;
+  margin: 0 auto var(--spacing-md) !important;
+}
+
+.alert {
+  border-radius: var(--border-radius-md) !important;
+  box-shadow: var(--shadow-medium) !important;
+  font-weight: 600 !important;
+  font-size: 0.95rem !important;
+  border: 2px solid !important;
+}
+
+.alert.MuiAlert-standardSuccess {
+  background-color: rgba(46, 125, 50, 0.1) !important;
+  border-color: var(--success-color) !important;
+  color: var(--success-color) !important;
+}
+
+.alert.MuiAlert-standardError {
+  background-color: rgba(198, 40, 40, 0.1) !important;
+  border-color: var(--error-color) !important;
+  color: var(--error-color) !important;
+}
+
+.alert.MuiAlert-standardInfo {
+  background-color: rgba(212, 175, 55, 0.1) !important;
+  border-color: var(--gold-primary) !important;
+  color: var(--gold-dark) !important;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+/* Scrollbar personnalisée dorée */
+.module-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.module-content::-webkit-scrollbar-track {
+  background: var(--gold-light);
+  border-radius: 4px;
+  border: 1px solid var(--gold-primary);
+}
+
+.module-content::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold-primary) 100%);
+  border-radius: 4px;
+  border: 1px solid var(--gold-dark);
+}
+
+.module-content::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--gold-primary) 0%, var(--gold-dark) 100%);
+}
+
+/* Responsive utilities */
+@media (max-width: 480px) {
+  .principal-container {
+    padding: var(--spacing-sm);
+  }
+
+  .main-content {
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-lg);
+  }
+
+  .stat-card {
+    min-height: 120px;
+  }
+
+  .header-actions {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .toggle-button {
+    padding: 6px 12px !important;
+    font-size: 0.75rem !important;
+  }
+
+  .module-header {
+    padding: var(--spacing-sm) !important;
+  }
+
+  .module-content {
+    padding: var(--spacing-sm) !important;
+  }
+}
+
+/* Styles pour les sélecteurs MUI */
+.MuiSelect-select {
+  padding: 12px 14px !important;
+  background-color: var(--white-primary) !important;
+  color: var(--black-primary) !important;
+}
+
+.MuiTextField-root .MuiOutlinedInput-root {
+  border-radius: var(--border-radius-md) !important;
+  background-color: var(--white-primary) !important;
+  border-color: var(--gold-light) !important;
+}
+
+.MuiTextField-root .MuiOutlinedInput-input {
+  padding: 12px 14px !important;
+  color: var(--black-primary) !important;
+}
+
+/* Ajustement pour les cartes de module sur mobile */
+@media (max-width: 767px) {
+  .module-card {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .module-card:last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* Ajustements pour les composants enfants */
+.reservation-container,
+.ecole-container,
+.vente-container {
+  height: 100%;
+  width: 100%;
+}
+
+/* Animation de chargement */
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.loading-pulse {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Ajout d'effet de brillance sur les éléments dorés */
+@keyframes goldShine {
+  0% {
+    box-shadow: var(--shadow-gold);
+  }
+
+  50% {
+    box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);
+  }
+
+  100% {
+    box-shadow: var(--shadow-gold);
+  }
+}
+
+.stat-card:hover .stat-value {
+  animation: goldShine 2s infinite ease-in-out;
+}
+
+/* Style pour les liens et boutons dans le contenu */
+.module-content a,
+.module-content button {
+  color: var(--gold-primary) !important;
+}
+
+.module-content a:hover,
+.module-content button:hover {
+  color: var(--gold-dark) !important;
+}
+
+/* Style pour les séparateurs */
+hr {
+  border-color: var(--gold-light) !important;
+  opacity: 0.5;
+}

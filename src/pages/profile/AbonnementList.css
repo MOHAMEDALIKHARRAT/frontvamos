@@ -1,0 +1,181 @@
+.abonnement-container {
+    padding: 20px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    position: relative;
+    z-index: 1; /* Ensure lower than modal-abonnement-overlay */
+  }
+  
+  .abonnement-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .liste-abonnements {
+  }
+  
+  .abonnement-btn {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  .abonnement-btn.active {
+    color: #2563eb;
+  }
+  
+  .manage-btn, .add-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s;
+  }
+  
+  .manage-btn {
+    background-color: #6b7280;
+    color: white;
+  }
+  
+  .manage-btn:hover:not(:disabled) {
+    background-color: #4b5563;
+  }
+  
+  .add-btn {
+    background-color: #6b7280;
+    color: white;
+  }
+  
+  .add-btn:hover:not(:disabled) {
+    background-color: #4b5563;
+  }
+  
+  .add-btn:disabled, .manage-btn:disabled {
+    background-color: #d1d5db;
+    cursor: not-allowed;
+  }
+  
+  .no-data {
+    text-align: center;
+    color: #6b7280;
+    font-size: 16px;
+    margin-top: 20px;
+  }
+  
+  .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+  
+  .abonnement-table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    table-layout: fixed;
+    z-index: 1; /* Ensure lower than modal-abonnement-overlay */
+  }
+  
+  .abonnement-table th, .abonnement-table td {
+    padding: 6px;
+    text-align: left;
+    border-bottom: 0.5px solid #e5e7eb;
+    vertical-align: middle;
+  }
+  
+  .abonnement-table th {
+    background-color: #2563eb;
+    color: white;
+    font-weight: 600;
+  }
+  
+  .abonnement-table tr:hover {
+    background-color: #f9fafb;
+  }
+  
+  .abonnement-row {
+    cursor: pointer;
+  }
+  
+  .abonnement-row:hover {
+    background-color: #f3f4f6;
+  }
+  
+  .action-buttons {
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  
+  .action-icon {
+    background: none;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .view-icon {
+    color: #10b981;
+  }
+  
+  .view-icon:hover:not(:disabled) {
+    color: #059669;
+    transform: scale(1.1);
+  }
+  
+  .edit-icon {
+    color: #f59e0b;
+  }
+  
+  .edit-icon:hover:not(:disabled) {
+    color: #d97706;
+    transform: scale(1.1);
+  }
+  
+  .delete-icon {
+    color: #ef4444;
+  }
+  
+  .delete-icon:hover:not(:disabled) {
+    color: #dc2626;
+    transform: scale(1.1);
+  }
+  
+  .action-icon:disabled {
+    color: #d1d5db;
+    cursor: not-allowed;
+  }
+  
+  @media (max-width: 768px) {
+    .abonnement-container {
+      padding: 10px;
+    }
+    .abonnement-table th, .abonnement-table td {
+      padding: 4px;
+    }
+    .action-buttons {
+      gap: 4px;
+    }
+  .liste-abonnements {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+   }
+  }

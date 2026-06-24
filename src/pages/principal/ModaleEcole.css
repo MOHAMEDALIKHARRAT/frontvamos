@@ -1,0 +1,459 @@
+/* ModaleEcole.css - Version avec charte doré/noir/blanc */
+
+/* Variables avec la charte de couleurs */
+:root {
+  --gold-primary: #d4af37;
+  --gold-light: #f5e6b3;
+  --gold-dark: #b8941f;
+  --black-primary: #000000;
+  --black-secondary: #333333;
+  --black-light: #666666;
+  --white-primary: #ffffff;
+  --white-secondary: #f8f8f8;
+  --error-color: #c62828;
+  --success-color: #2e7d32;
+  --border-radius-sm: 6px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  --shadow-light: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --shadow-gold: 0 4px 12px rgba(212, 175, 55, 0.2);
+  --transition: all 0.2s ease;
+}
+
+/* Dialog principal */
+.modal-ecole-dialog {
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-ecole-paper {
+  border-radius: var(--border-radius-lg) !important;
+  overflow: hidden;
+  box-shadow: var(--shadow-medium) !important;
+  background-color: var(--white-primary) !important;
+  border: 2px solid var(--gold-light) !important;
+}
+
+/* Titre - NOIR AVEC TEXTE DORÉ */
+.modal-ecole-title {
+  padding: 20px 24px !important;
+  background-color: var(--black-primary) !important;
+  color: var(--gold-primary) !important;
+  margin: 0 !important;
+  border-bottom: 3px solid var(--gold-primary);
+}
+
+.modal-ecole-title-icon {
+  color: var(--gold-primary) !important;
+}
+
+.modal-ecole-title-text {
+  color: var(--gold-primary) !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  letter-spacing: 0.5px;
+}
+
+.modal-ecole-close-btn {
+  color: var(--gold-primary) !important;
+  background: rgba(212, 175, 55, 0.15) !important;
+  transition: var(--transition) !important;
+  border-radius: 4px !important;
+  border: 1px solid var(--gold-primary) !important;
+}
+
+.modal-ecole-close-btn:hover {
+  background: rgba(212, 175, 55, 0.3) !important;
+  transform: scale(1.1);
+}
+
+/* Divider */
+.modal-ecole-divider {
+  border-color: var(--gold-primary) !important;
+  opacity: 0.4;
+}
+
+/* Contenu - FOND BLANC */
+.modal-ecole-content {
+  padding: 24px !important;
+  background-color: var(--white-primary) !important;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.modal-ecole-form {
+  padding-top: 8px;
+}
+
+/* Inputs - FOND BLANC AVEC BORDURE DORÉE */
+.modal-ecole-input {
+  border-radius: var(--border-radius-md) !important;
+  background-color: var(--white-primary) !important;
+}
+
+.modal-ecole-input .MuiOutlinedInput-root {
+  border-radius: var(--border-radius-md) !important;
+  transition: var(--transition) !important;
+  border-color: var(--gold-light);
+  background-color: var(--white-primary) !important;
+}
+
+.modal-ecole-input .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: var(--gold-primary);
+  border-width: 2px;
+}
+
+.modal-ecole-input .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--gold-primary);
+  border-width: 2px;
+}
+
+/* Texte dans les inputs - NOIR */
+.modal-ecole-input .MuiOutlinedInput-input {
+  color: var(--black-primary) !important;
+  background-color: var(--white-primary) !important;
+}
+
+/* Labels des inputs - DORÉ */
+.modal-ecole-input .MuiInputLabel-root {
+  color: var(--gold-primary) !important;
+  font-weight: 600 !important;
+  background-color: var(--white-primary) !important;
+  padding: 0 4px !important;
+}
+
+.modal-ecole-input .MuiInputLabel-root.Mui-focused {
+  color: var(--gold-dark) !important;
+}
+
+/* Sélecteurs multiples */
+.modal-ecole-select {
+  border-radius: var(--border-radius-md) !important;
+}
+
+.modal-ecole-select .MuiOutlinedInput-root {
+  border-radius: var(--border-radius-md) !important;
+  background-color: var(--white-primary) !important;
+  transition: var(--transition) !important;
+  border-color: var(--gold-light);
+}
+
+.modal-ecole-select .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: var(--gold-primary);
+  border-width: 2px;
+}
+
+.modal-ecole-select .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--gold-primary);
+  border-width: 2px;
+}
+
+/* Labels des sélecteurs - DORÉ */
+.modal-ecole-select .MuiInputLabel-root {
+  color: var(--gold-primary) !important;
+  font-weight: 600 !important;
+  background-color: var(--white-primary) !important;
+  padding: 0 4px !important;
+}
+
+.modal-ecole-select .MuiInputLabel-root.Mui-focused {
+  color: var(--gold-dark) !important;
+}
+
+/* Menu dropdown des sélecteurs */
+.modal-ecole-select .MuiPaper-root {
+  border: 2px solid var(--gold-primary) !important;
+  box-shadow: var(--shadow-gold) !important;
+  border-radius: var(--border-radius-md) !important;
+}
+
+/* Menu items */
+.modal-ecole-menu-item {
+  color: var(--black-primary) !important;
+  background-color: var(--white-primary) !important;
+}
+
+.modal-ecole-menu-item:hover {
+  background-color: var(--gold-light) !important;
+  color: var(--black-primary) !important;
+}
+
+.modal-ecole-menu-item.Mui-selected {
+  background-color: var(--gold-light) !important;
+  color: var(--black-primary) !important;
+  font-weight: 600 !important;
+}
+
+/* Chips - FOND DORÉ CLAIR AVEC TEXTE NOIR */
+.modal-ecole-chip {
+  background-color: var(--gold-light) !important;
+  border: 1px solid var(--gold-primary) !important;
+  color: var(--black-primary) !important;
+  font-weight: 600 !important;
+  transition: var(--transition) !important;
+}
+
+.modal-ecole-chip:hover {
+  background-color: var(--gold-primary) !important;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-gold);
+}
+
+.modal-ecole-chip .MuiChip-deleteIcon {
+  color: var(--gold-dark) !important;
+}
+
+.modal-ecole-chip .MuiChip-deleteIcon:hover {
+  color: var(--error-color) !important;
+}
+
+/* Checkbox dans les menu items */
+.modal-ecole-menu-item .MuiCheckbox-root {
+  color: var(--gold-primary) !important;
+}
+
+.modal-ecole-menu-item .MuiCheckbox-root.Mui-checked {
+  color: var(--gold-dark) !important;
+}
+
+/* Helper text */
+.modal-ecole-select .MuiFormHelperText-root {
+  color: var(--gold-dark) !important;
+  font-weight: 500 !important;
+  margin-left: 0 !important;
+}
+
+/* Actions */
+.modal-ecole-actions {
+  padding: 16px 24px !important;
+  background-color: var(--white-secondary) !important;
+  border-top: 1px solid var(--gold-light);
+  gap: 16px;
+}
+
+/* Bouton Annuler - BORDURE DORÉE, TEXTE DORÉ, FOND BLANC */
+.modal-ecole-cancel-btn {
+  border-radius: var(--border-radius-md) !important;
+  padding: 8px 20px !important;
+  font-weight: 600 !important;
+  color: var(--gold-primary) !important;
+  border: 2px solid var(--gold-primary) !important;
+  transition: var(--transition) !important;
+  text-transform: none !important;
+  min-width: 120px;
+  background-color: var(--white-primary) !important;
+}
+
+.modal-ecole-cancel-btn:hover {
+  background-color: var(--gold-light) !important;
+  color: var(--gold-dark) !important;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-gold);
+}
+
+/* Bouton Sauvegarder/Ajouter - FOND DORÉ, TEXTE NOIR */
+.modal-ecole-save-btn {
+  border-radius: var(--border-radius-md) !important;
+  padding: 8px 20px !important;
+  font-weight: 700 !important;
+  background-color: var(--gold-primary) !important;
+  color: var(--black-primary) !important;
+  transition: var(--transition) !important;
+  text-transform: none !important;
+  min-width: 140px;
+  border: 2px solid var(--gold-dark) !important;
+  box-shadow: var(--shadow-gold) !important;
+}
+
+.modal-ecole-save-btn:hover {
+  background-color: var(--gold-dark) !important;
+  color: var(--black-primary) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4) !important;
+}
+
+.modal-ecole-save-btn:disabled {
+  background-color: var(--black-light) !important;
+  color: var(--white-primary) !important;
+  border-color: var(--black-light) !important;
+  box-shadow: none !important;
+}
+
+/* Alert */
+.modal-ecole-content .MuiAlert-root {
+  border-radius: var(--border-radius-md) !important;
+  margin-bottom: 16px !important;
+  border: 2px solid !important;
+  font-weight: 600 !important;
+  background-color: var(--white-primary) !important;
+}
+
+.modal-ecole-content .MuiAlert-standardError {
+  border-color: var(--error-color) !important;
+  color: var(--error-color) !important;
+  background-color: rgba(198, 40, 40, 0.05) !important;
+}
+
+.modal-ecole-content .MuiAlert-standardSuccess {
+  border-color: var(--success-color) !important;
+  color: var(--success-color) !important;
+  background-color: rgba(46, 125, 50, 0.05) !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .modal-ecole-dialog .MuiDialog-paper {
+    margin: 16px !important;
+    width: calc(100% - 32px) !important;
+    max-height: calc(100% - 32px) !important;
+  }
+  
+  .modal-ecole-title {
+    padding: 16px 20px !important;
+  }
+  
+  .modal-ecole-content {
+    padding: 20px !important;
+  }
+  
+  .modal-ecole-actions {
+    padding: 16px 20px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-ecole-dialog .MuiDialog-paper {
+    margin: 12px !important;
+    width: calc(100% - 24px) !important;
+    max-height: calc(100% - 24px) !important;
+    border-radius: var(--border-radius-md) !important;
+  }
+  
+  .modal-ecole-title {
+    padding: 14px 16px !important;
+  }
+  
+  .modal-ecole-title-text {
+    font-size: 1.1rem !important;
+  }
+  
+  .modal-ecole-content {
+    padding: 16px !important;
+  }
+  
+  .modal-ecole-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .modal-ecole-cancel-btn,
+  .modal-ecole-save-btn {
+    width: 100%;
+    margin: 0 !important;
+    min-width: auto !important;
+  }
+}
+
+/* Scrollbar personnalisée dorée */
+.modal-ecole-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-ecole-content::-webkit-scrollbar-track {
+  background: var(--gold-light);
+  border-radius: 4px;
+  border: 1px solid var(--gold-primary);
+}
+
+.modal-ecole-content::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold-primary) 100%);
+  border-radius: 4px;
+  border: 1px solid var(--gold-dark);
+}
+
+.modal-ecole-content::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--gold-primary) 0%, var(--gold-dark) 100%);
+}
+
+/* Animation de chargement */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.modal-ecole-loading {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Placeholder */
+.modal-ecole-input .MuiInputBase-input::placeholder {
+  color: var(--black-light);
+  opacity: 0.6;
+}
+
+/* Required field indicator */
+.modal-ecole-input .MuiInputLabel-asterisk {
+  color: var(--gold-dark);
+}
+
+/* Icônes dans les inputs */
+.modal-ecole-input .MuiSvgIcon-root {
+  color: var(--gold-primary) !important;
+}
+
+/* Mode sombre - préserve les couleurs */
+@media (prefers-color-scheme: dark) {
+  .modal-ecole-paper {
+    background-color: var(--white-primary) !important;
+    border-color: var(--gold-primary) !important;
+  }
+  
+  .modal-ecole-title {
+    background-color: var(--black-primary) !important;
+  }
+  
+  .modal-ecole-content {
+    background-color: var(--white-primary) !important;
+  }
+  
+  .modal-ecole-input .MuiOutlinedInput-root,
+  .modal-ecole-select .MuiOutlinedInput-root {
+    background-color: var(--white-primary) !important;
+  }
+  
+  .modal-ecole-actions {
+    background-color: var(--white-secondary) !important;
+  }
+}
+
+/* Effet de brillance sur le bouton doré */
+@keyframes goldShine {
+  0% {
+    box-shadow: var(--shadow-gold);
+  }
+  50% {
+    box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);
+  }
+  100% {
+    box-shadow: var(--shadow-gold);
+  }
+}
+
+.modal-ecole-save-btn:not(:disabled) {
+  animation: goldShine 2s infinite ease-in-out;
+}

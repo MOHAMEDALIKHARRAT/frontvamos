@@ -1,0 +1,68 @@
+/* Ecole.css - Styles spécifiques au composant Ecole */
+.ecole-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    background-color: white;
+    border-radius: 12px;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+  
+  .ecole-header {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 5px;
+  }
+  
+  .ecole-btn {
+    flex: 1;
+    text-align: center;
+    border-radius: 8px;
+    padding: 12px;
+    background-color: #e9ecef;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .ecole-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+  
+  .ecole-display {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 10px;
+  }
+  
+  .ecole-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  .ecole-info span {
+    font-size: 16px;
+    color: #495057;
+  }
+  
+  .ecole-info span:first-child {
+    font-size: 18px;
+    font-weight: 600;
+  }
+  
+  .ecole-coach {
+    font-style: italic;
+    color: #666;
+  }

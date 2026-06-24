@@ -1,0 +1,207 @@
+.vente-container {
+  max-width: 1600px;
+  /* Augmenté pour accommoder les deux colonnes */
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.profile-layout {
+  display: flex;
+  gap: 20px;
+}
+
+.left-column {
+  flex: 0 0 300px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.right-column {
+  flex: 1;
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.tab {
+  padding: 10px 20px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  color: #6b7280;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.tab.active {
+  color: #2563eb;
+  border-bottom: 2px solid #2563eb;
+  font-weight: 600;
+}
+
+.tab:hover:not(.active) {
+  color: #1d4ed8;
+}
+
+.tab-content {
+  padding: 20px;
+}
+
+.abonnements-container,
+.details-container {
+  padding: 0;
+}
+
+.abonnements-header,
+.payments-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.add-button {
+  background-color: #2563eb;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: background-color 0.2s ease;
+}
+
+.add-button:hover {
+  background-color: #1d4ed8;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.abonnements-table,
+.payments-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.abonnements-table th,
+.payments-table th,
+.abonnements-table td,
+.payments-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.abonnements-table th,
+.payments-table th {
+  background-color: #2563eb;
+  color: white;
+  font-weight: 600;
+}
+
+.abonnements-row:hover {
+  background-color: #f9fafb;
+  cursor: pointer;
+}
+
+.details-info {
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: #f9fafb;
+  border-radius: 4px;
+  border-left: 4px solid #2563eb;
+}
+
+.dialog-content {
+  padding: 20px;
+}
+
+.dialog-content div {
+  margin-bottom: 15px;
+}
+
+.dialog-content label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.dialog-content input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .tab-content {
+    padding: 0px;
+  }
+
+  .right-column {
+    max-width: 400px;
+    padding: 0px;
+  }
+
+  .profile-layout {
+    flex-direction: column;
+  }
+
+  .left-column {
+    flex: none;
+    width: 100%;
+    margin-bottom: 20px;
+    max-width: 400px;
+    padding: 0;
+  }
+
+  .vente-container {
+    padding: 0px;
+  }
+
+  .tabs {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .tab {
+    padding: 8px;
+    text-align: center;
+  }
+
+  .abonnements-table th,
+  .payments-table th,
+  .abonnements-table td,
+  .payments-table td {
+    padding: 8px;
+  }
+
+  .add-button {
+    padding: 6px 12px;
+  }
+}
